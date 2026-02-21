@@ -1,0 +1,22 @@
+import {expect, test, vi} from 'vitest'
+import {getDogImage} from '../controllers/dogController'
+import { get } from 'http'
+
+
+test('one positive test for dogController',async () => {
+
+const mockDogData = {
+  message: 'https://images.dog.ceo/breeds/terrier+welsh-lucy.jpg',
+  status: 'success'
+}
+
+await getDogImage()
+
+const mockReq = {
+}
+const mockRes = {
+  json: vi.fn(),
+  status: vi.fn()
+}
+expect 
+)

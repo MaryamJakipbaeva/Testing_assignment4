@@ -1,0 +1,32 @@
+import {expect, test, vi} from 'vitest'
+import {getDogImage} from '../controllers/dogController'
+import * as dogService from '../services/dogService'
+
+test('one positive test for dogController',async () => {
+//mocked, fake food
+const mockDogData = {
+  imageUrl: 'https://images.dog.ceo/breeds/terrier+welsh-lucy.jpg',
+  status: 'success'
+}
+// Mock the getRandomDogImage function to return the mock data, you call the kitchen
+dogService.getRandomDogImage = vi.fn().mockResolvedValue(mockDogData)
+
+// fake customers
+const mockReq = {}
+
+const mockRes = {
+  json: vi.fn(),
+  status: vi.fn()
+}
+//call the waiter(controller)
+await getDogImage(mockReq , mockRes )
+
+//check if it returns the right data to the customer
+expect (mockRes.json).toHaveBeenCalledWith({
+  success: true,
+  data: mockDogData
+})
+//check it service was called
+expect(dogService.getRandomDogImage).toHaveBeenCalledOnce()
+
+})

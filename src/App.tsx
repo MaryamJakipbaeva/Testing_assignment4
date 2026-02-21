@@ -18,7 +18,7 @@ function App() {
     setLoading(true)
     setError(null)
     try {
-      const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5002'
       const response = await fetch(`${backendUrl}/api/dogs/random`)
       
       if (!response.ok) {

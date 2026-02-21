@@ -1,0 +1,15 @@
+import {expect, test, vi} from 'vitest'
+import {getRandomDogImage} from '../services/dogService'
+
+test('one positive test for dogService', () => {
+
+const mockApiResponse = {
+  message: 'https://images.dog.ceo/breeds/terrier+welsh-lucy.jpg',
+  status: 'success'
+}
+
+global.fetch = vi.fn().mockResolvedValue({
+
+
+
+})
